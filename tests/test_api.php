@@ -1,6 +1,7 @@
+
 <?php
 
-$apiUrl = "http://localhost/StudentManagementAPI/api/students.php";
+$apiUrl = getenv("API_URL") ?: "http://localhost/StudentManagementAPI/api/students.php";
 
 $response = file_get_contents($apiUrl);
 $data = json_decode($response, true);

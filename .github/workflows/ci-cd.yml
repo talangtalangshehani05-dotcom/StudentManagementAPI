@@ -1,0 +1,38 @@
+
+name: Student Management API CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Test Student API
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get project code
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+
+      - name: Start PHP server
+        run: |
+          php -S 127.0.0.1:8000 -t . > server.log 2>&1 &
+          for i in {1..10}; do
+            if curl -s http://127.0.0.1:8000/api/students.php > /dev/null; then
+              break
+            fi
+            sleep 1
+          done
+
+      - name: Run API test
+        run: php tests/test_api.php
+        env:
+          API_URL: http://127.0.0.1:8000/api/students.php
