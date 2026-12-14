@@ -1,4 +1,3 @@
-
 name: Student Management API CI/CD
 
 on:
@@ -39,3 +38,6 @@ jobs:
         run: php tests/test_api.php
         env:
           API_URL: http://127.0.0.1:8000/api/students.php
+
+      - name: Build Docker image
+        run: docker build -t student-management-api .
